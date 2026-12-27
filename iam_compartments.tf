@@ -74,6 +74,7 @@ locals {
   empty_compartments_configuration = {
     default_parent_id : null
     compartments : {}
+    enable_delete : local.enable_cmp_delete
   }
 
   #------------------------------------------------------------------------
@@ -81,6 +82,7 @@ locals {
   #------------------------------------------------------------------------  
   enclosing_compartment_configuration = local.deploy_enclosing_compartment ? {
     default_parent_id : coalesce(var.enclosing_compartment_parent_ocid, var.tenancy_ocid)
+    enable_delete : local.enable_cmp_delete
     compartments : {
       (local.enclosing_compartment_key) : {
         name : local.provided_enclosing_compartment_name,
@@ -154,6 +156,7 @@ locals {
   enclosed_compartments_configuration = {
     default_parent_id : local.enclosing_compartment_id
     compartments : local.all_enclosed_compartments
+    enable_delete : local.enable_cmp_delete
   }
 
   #---------------------------------------------------------------------------------------
