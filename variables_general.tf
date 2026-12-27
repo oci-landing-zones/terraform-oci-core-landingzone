@@ -98,3 +98,10 @@ variable "lz_provenant_label" {
   type        = string
   default     = "Core Landing Zone"
 }
+
+# Whether Core Landing Zone compartments should be physically deleted.
+variable "enable_cmp_delete" {
+  description = "Whether Core Landing Zone compartments should be physically deleted when destroyed. Defaults to false for safety."
+  type        = bool
+  default     = false
+}

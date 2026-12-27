@@ -29,9 +29,9 @@ locals {
   hub_vcn_outdoor_uses_nat_gateway = (local.chosen_firewall_option != "OCINFW" && local.hub_vcn_outdoor_subnet_private == true)
   hub_vcn_deploy_nat_gateway       = (local.chosen_firewall_option == "OCINFW" || local.hub_vcn_mgmt_uses_nat_gateway || local.hub_vcn_outdoor_uses_nat_gateway)
 
-  tt_vcn1_cidrs_attached = local.add_tt_vcn1 == true && var.tt_vcn1_attach_to_drg == true ? var.tt_vcn1_cidrs : []
-  tt_vcn2_cidrs_attached = local.add_tt_vcn2 == true && var.tt_vcn2_attach_to_drg == true ? var.tt_vcn2_cidrs : []
-  tt_vcn3_cidrs_attached = local.add_tt_vcn3 == true && var.tt_vcn3_attach_to_drg == true ? var.tt_vcn3_cidrs : []
+  tt_vcn1_cidrs_attached  = local.add_tt_vcn1 == true && var.tt_vcn1_attach_to_drg == true ? var.tt_vcn1_cidrs : []
+  tt_vcn2_cidrs_attached  = local.add_tt_vcn2 == true && var.tt_vcn2_attach_to_drg == true ? var.tt_vcn2_cidrs : []
+  tt_vcn3_cidrs_attached  = local.add_tt_vcn3 == true && var.tt_vcn3_attach_to_drg == true ? var.tt_vcn3_cidrs : []
   oke_vcn1_cidrs_attached = local.add_oke_vcn1 == true && var.oke_vcn1_attach_to_drg == true ? var.oke_vcn1_cidrs : []
   oke_vcn2_cidrs_attached = local.add_oke_vcn2 == true && var.oke_vcn2_attach_to_drg == true ? var.oke_vcn2_cidrs : []
   oke_vcn3_cidrs_attached = local.add_oke_vcn3 == true && var.oke_vcn3_attach_to_drg == true ? var.oke_vcn3_cidrs : []
@@ -228,22 +228,22 @@ locals {
                   destination_type   = "SERVICE_CIDR_BLOCK"
                 }
               },
-              local.chosen_firewall_option != "OCINFW" ? { 
+              local.chosen_firewall_option != "OCINFW" ? {
                 "DRG-RULE" = {
                   network_entity_key = "HUB-DRG" # All outbound traffic routed to DRG in third-party and no-firewall scenarios.
                   description        = "Traffic destined for networks outside the VCN is routed through the DRG."
                   destination        = "0.0.0.0/0"
                   destination_type   = "CIDR_BLOCK"
                 }
-              } : { for cidr in toset(concat(local.tt_vcn1_cidrs_attached, local.tt_vcn2_cidrs_attached, local.tt_vcn3_cidrs_attached, 
-                                             local.oke_vcn1_cidrs_attached, local.oke_vcn2_cidrs_attached, local.oke_vcn3_cidrs_attached,
-                                             local.exa_vcn1_cidrs_attached, local.exa_vcn2_cidrs_attached, local.exa_vcn3_cidrs_attached,
-                                             local.combined_workload_cidrs, var.onprem_cidrs)) : "DRG-RULE-${cidr}" => {
+                } : { for cidr in toset(concat(local.tt_vcn1_cidrs_attached, local.tt_vcn2_cidrs_attached, local.tt_vcn3_cidrs_attached,
+                  local.oke_vcn1_cidrs_attached, local.oke_vcn2_cidrs_attached, local.oke_vcn3_cidrs_attached,
+                  local.exa_vcn1_cidrs_attached, local.exa_vcn2_cidrs_attached, local.exa_vcn3_cidrs_attached,
+                  local.combined_workload_cidrs, var.onprem_cidrs)) : "DRG-RULE-${cidr}" => {
                   network_entity_key = "HUB-DRG" # Outbound traffic to VCNs and on-premises networks routed to DRG in OCI Firewall scenario.
                   description        = "Traffic destined for remote CIDR ${cidr} is routed through the DRG."
                   destination        = cidr
                   destination_type   = "CIDR_BLOCK"
-                } if cidr != "0.0.0.0/0" },
+              } if cidr != "0.0.0.0/0" },
               local.chosen_firewall_option == "OCINFW" ? {
                 "EVERYWHERE-ELSE-RULE" = {
                   network_entity_key = "HUB-VCN-NAT-GATEWAY" # All remaining outbound traffic routed to NAT Gateway in OCI Firewall scenario.

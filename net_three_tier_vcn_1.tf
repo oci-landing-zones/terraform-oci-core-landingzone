@@ -151,14 +151,14 @@ locals {
             display_name = "web-subnet-rtable"
             route_rules = merge(
               local.hub_with_vcn == false ? merge( # Case when there is no Hub VCN. The routes use VCN own gateways, but there can be cross VCN and on-prem connectivity through the DRG.
-                {
+                var.tt_vcn1_enable_internet_egress ? {
                   "INTERNET-RULE" = {
-                    network_entity_key = var.tt_vcn1_web_subnet_is_private == false ? "TT-VCN-1-INTERNET-GATEWAY" : "TT-VCN-1-NAT-GATEWAY"
-                    description        = "Traffic destined for networks outside the VCN is routed through the ${var.tt_vcn1_web_subnet_is_private == false ? "Internet" : "NAT"} Gateway."
+                    network_entity_key = "TT-VCN-1-NAT-GATEWAY"
+                    description        = "Outbound Internet traffic is routed through the NAT Gateway."
                     destination        = "0.0.0.0/0"
                     destination_type   = "CIDR_BLOCK"
                   }
-                },
+                } : {},
                 {
                   "OSN-RULE" = {
                     network_entity_key = "TT-VCN-1-SERVICE-GATEWAY"
@@ -221,14 +221,14 @@ locals {
             display_name = "app-subnet-rtable"
             route_rules = merge(
               local.hub_with_vcn == false ? merge( # Case when there is no Hub VCN. The routes use VCN own gateways, but there can be cross VCN and on-prem connectivity through the DRG.
-                {
+                var.tt_vcn1_enable_internet_egress ? {
                   "INTERNET-RULE" = {
                     network_entity_key = "TT-VCN-1-NAT-GATEWAY"
-                    description        = "Traffic destined for networks outside the VCN is routed through the NAT Gateway."
+                    description        = "Outbound Internet traffic is routed through the NAT Gateway."
                     destination        = "0.0.0.0/0"
                     destination_type   = "CIDR_BLOCK"
                   }
-                },
+                } : {},
                 {
                   "OSN-RULE" = {
                     network_entity_key = "TT-VCN-1-SERVICE-GATEWAY"
@@ -290,14 +290,14 @@ locals {
             display_name = "db-subnet-rtable"
             route_rules = merge(
               local.hub_with_vcn == false ? merge( # Case when there is no Hub VCN. The routes use VCN own gateways, but there can be cross VCN and on-prem connectivity through the DRG.
-                {
+                var.tt_vcn1_enable_internet_egress ? {
                   "INTERNET-RULE" = {
                     network_entity_key = "TT-VCN-1-NAT-GATEWAY"
-                    description        = "Traffic destined for networks outside the VCN is routed through the NAT Gateway."
+                    description        = "Outbound Internet traffic is routed through the NAT Gateway."
                     destination        = "0.0.0.0/0"
                     destination_type   = "CIDR_BLOCK"
                   }
-                },
+                } : {},
                 {
                   "OSN-RULE" = {
                     network_entity_key = "TT-VCN-1-SERVICE-GATEWAY"
@@ -863,18 +863,28 @@ locals {
           }
         },
         local.hub_with_vcn == false ? {
-          internet_gateways = {
+          internet_gateways = (
+            var.deploy_tt_vcn1_bastion_subnet &&
+            var.tt_vcn1_bastion_is_access_via_public_endpoint
+            ) ? {
             "TT-VCN-1-INTERNET-GATEWAY" = {
               enabled      = true
               display_name = "Internet Gateway"
             }
-          }
-          nat_gateways = {
+          } : {}
+
+          nat_gateways = (
+            var.tt_vcn1_enable_internet_egress ||
+            (
+              var.deploy_tt_vcn1_bastion_subnet &&
+              !var.tt_vcn1_bastion_is_access_via_public_endpoint
+            )
+            ) ? {
             "TT-VCN-1-NAT-GATEWAY" = {
               block_traffic = false
               display_name  = "NAT Gateway"
             }
-          }
+          } : {}
         } : {}
       )
     }
@@ -991,3 +1001,4 @@ locals {
   )
   #-------------------------------------------------------------
 }
+

@@ -81,55 +81,55 @@ locals {
     }
   } : {}
 
-  tt_vcn1_rcv_protection_policy = var.enable_tt_vcn1_rcv_infra && local.add_tt_vcn1 && var.tt_vcn1_rcv_backup_retention_period_in_days > 0? {
+  tt_vcn1_rcv_protection_policy = var.enable_tt_vcn1_rcv_infra && local.add_tt_vcn1 && var.tt_vcn1_rcv_backup_retention_period_in_days > 0 ? {
     "TT-VCN-1-RCV-PROTECTION-POLICY" = {
       display_name                    = "${local.tt_vcn1_display_name}-rcv-protection-policy"
       backup_retention_period_in_days = var.tt_vcn1_rcv_backup_retention_period_in_days
     }
   } : {}
-  tt_vcn2_rcv_protection_policy = var.enable_tt_vcn2_rcv_infra && local.add_tt_vcn2 && var.tt_vcn2_rcv_backup_retention_period_in_days > 0? {
+  tt_vcn2_rcv_protection_policy = var.enable_tt_vcn2_rcv_infra && local.add_tt_vcn2 && var.tt_vcn2_rcv_backup_retention_period_in_days > 0 ? {
     "TT-VCN-2-RCV-PROTECTION-POLICY" = {
       display_name                    = "${local.tt_vcn2_display_name}-rcv-protection-policy"
       backup_retention_period_in_days = var.tt_vcn2_rcv_backup_retention_period_in_days
     }
   } : {}
-  tt_vcn3_rcv_protection_policy = var.enable_tt_vcn3_rcv_infra && local.add_tt_vcn3 && var.tt_vcn3_rcv_backup_retention_period_in_days > 0? {
+  tt_vcn3_rcv_protection_policy = var.enable_tt_vcn3_rcv_infra && local.add_tt_vcn3 && var.tt_vcn3_rcv_backup_retention_period_in_days > 0 ? {
     "TT-VCN-3-RCV-PROTECTION-POLICY" = {
       display_name                    = "${local.tt_vcn3_display_name}-rcv-protection-policy"
       backup_retention_period_in_days = var.tt_vcn3_rcv_backup_retention_period_in_days
     }
   } : {}
-  oke_vcn1_rcv_protection_policy = var.enable_oke_vcn1_rcv_infra && local.add_oke_vcn1 && var.add_oke_vcn1_db_subnet && var.oke_vcn1_rcv_backup_retention_period_in_days > 0? {
+  oke_vcn1_rcv_protection_policy = var.enable_oke_vcn1_rcv_infra && local.add_oke_vcn1 && var.add_oke_vcn1_db_subnet && var.oke_vcn1_rcv_backup_retention_period_in_days > 0 ? {
     "OKE-VCN-1-RCV-PROTECTION-POLICY" = {
       display_name                    = "${local.oke_vcn1_display_name}-rcv-protection-policy"
       backup_retention_period_in_days = var.oke_vcn1_rcv_backup_retention_period_in_days
     }
   } : {}
-  oke_vcn2_rcv_protection_policy = var.enable_oke_vcn2_rcv_infra && local.add_oke_vcn2 && var.add_oke_vcn2_db_subnet && var.oke_vcn2_rcv_backup_retention_period_in_days > 0? {
+  oke_vcn2_rcv_protection_policy = var.enable_oke_vcn2_rcv_infra && local.add_oke_vcn2 && var.add_oke_vcn2_db_subnet && var.oke_vcn2_rcv_backup_retention_period_in_days > 0 ? {
     "OKE-VCN-2-RCV-PROTECTION-POLICY" = {
       display_name                    = "${local.oke_vcn2_display_name}-rcv-protection-policy"
       backup_retention_period_in_days = var.oke_vcn2_rcv_backup_retention_period_in_days
     }
   } : {}
-  oke_vcn3_rcv_protection_policy = var.enable_oke_vcn3_rcv_infra && local.add_oke_vcn3 && var.add_oke_vcn3_db_subnet && var.oke_vcn3_rcv_backup_retention_period_in_days > 0? {
+  oke_vcn3_rcv_protection_policy = var.enable_oke_vcn3_rcv_infra && local.add_oke_vcn3 && var.add_oke_vcn3_db_subnet && var.oke_vcn3_rcv_backup_retention_period_in_days > 0 ? {
     "OKE-VCN-3-RCV-PROTECTION-POLICY" = {
       display_name                    = "${local.oke_vcn3_display_name}-rcv-protection-policy"
       backup_retention_period_in_days = var.oke_vcn3_rcv_backup_retention_period_in_days
     }
   } : {}
-  exa_vcn1_rcv_protection_policy = var.enable_exa_vcn1_rcv_infra && local.add_exa_vcn1 && var.exa_vcn1_rcv_backup_retention_period_in_days > 0? {
+  exa_vcn1_rcv_protection_policy = var.enable_exa_vcn1_rcv_infra && local.add_exa_vcn1 && var.exa_vcn1_rcv_backup_retention_period_in_days > 0 ? {
     "EXA-VCN-1-RCV-PROTECTION-POLICY" = {
       display_name                    = "${local.exa_vcn1_display_name}-rcv-protection-policy"
       backup_retention_period_in_days = var.exa_vcn1_rcv_backup_retention_period_in_days
     }
   } : {}
-  exa_vcn2_rcv_protection_policy = var.enable_exa_vcn2_rcv_infra && local.add_exa_vcn2 && var.exa_vcn2_rcv_backup_retention_period_in_days > 0? {
+  exa_vcn2_rcv_protection_policy = var.enable_exa_vcn2_rcv_infra && local.add_exa_vcn2 && var.exa_vcn2_rcv_backup_retention_period_in_days > 0 ? {
     "EXA-VCN-2-RCV-PROTECTION-POLICY" = {
       display_name                    = "${local.exa_vcn2_display_name}-rcv-protection-policy"
       backup_retention_period_in_days = var.exa_vcn2_rcv_backup_retention_period_in_days
     }
   } : {}
-  exa_vcn3_rcv_protection_policy = var.enable_exa_vcn3_rcv_infra && local.add_exa_vcn3 && var.exa_vcn3_rcv_backup_retention_period_in_days > 0? {
+  exa_vcn3_rcv_protection_policy = var.enable_exa_vcn3_rcv_infra && local.add_exa_vcn3 && var.exa_vcn3_rcv_backup_retention_period_in_days > 0 ? {
     "EXA-VCN-3-RCV-PROTECTION-POLICY" = {
       display_name                    = "${local.exa_vcn3_display_name}-rcv-protection-policy"
       backup_retention_period_in_days = var.exa_vcn3_rcv_backup_retention_period_in_days
@@ -144,7 +144,7 @@ locals {
     enable_iam_policy      = false
     recovery_subnets       = local.recovery_subnets
     protection_policies    = local.protection_policies
-  } : {
+    } : {
     default_compartment_id = null
     enable_iam_policy      = false
     recovery_subnets       = null
@@ -154,12 +154,12 @@ locals {
 
 module "lz_rcv" {
   source = "github.com/oci-landing-zones/terraform-oci-modules-oracle-database//autonomous-recovery-service?ref=v1.2.0"
-  count = (local.enable_database_compartment || local.enable_exainfra_compartment) && length(local.recovery_subnets) > 0 ? 1 : 0
+  count  = (local.enable_database_compartment || local.enable_exainfra_compartment) && length(local.recovery_subnets) > 0 ? 1 : 0
   providers = {
-    oci                  = oci
-    oci.home             = oci.home
-  }  
+    oci      = oci
+    oci.home = oci.home
+  }
   autonomous_recovery_service_configuration = local.autonomous_recovery_service_configuration
-  tenancy_ocid = var.tenancy_ocid  
+  tenancy_ocid                              = var.tenancy_ocid
 }
 

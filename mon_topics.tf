@@ -156,7 +156,7 @@ locals {
   #-- Budget Topic
   #--------------------------------------------------------------------
   budget_topic_key = "BUDGET-TOPIC"
-  budget_topic = length(var.budget_admin_email_endpoints) > 0  ? {
+  budget_topic = length(var.budget_admin_email_endpoints) > 0 ? {
     (local.budget_topic_key) = {
       compartment_id = var.tenancy_ocid
       name           = "${var.service_label}-budget-topic"
@@ -183,8 +183,8 @@ locals {
       defined_tags   = local.topics_defined_tags
       freeform_tags  = local.topics_freeform_tags
       subscriptions = [
-        { protocol = "EMAIL" 
-          values = var.exainfra_admin_email_endpoints 
+        { protocol = "EMAIL"
+          values   = var.exainfra_admin_email_endpoints
         }
       ]
     }

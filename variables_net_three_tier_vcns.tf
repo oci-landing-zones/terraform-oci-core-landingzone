@@ -658,3 +658,10 @@ variable "tt_vcn3_private_endpoint_subnet_cidr" {
     error_message = "VALIDATION FAILURE: tt_vcn3_private_endpoint_subnet_cidr must be null or a valid CIDR."
   }
 }
+
+# POC variables below this
+variable "tt_vcn1_enable_internet_egress" {
+  description = "Enable outbound Internet access for the three-tier VCN through its NAT Gateway."
+  type        = bool
+  default     = false
+}

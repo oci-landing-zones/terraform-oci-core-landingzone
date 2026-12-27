@@ -101,7 +101,7 @@ locals {
       ocid    = try(trimspace(var.bastion_jump_host_marketplace_image_ocid), null)
       name    = try(trimspace(var.bastion_jump_host_marketplace_image_name), null)
       version = try(trimspace(var.bastion_jump_host_marketplace_image_version), null)
-    }  
+    }
   } : null
 }
 

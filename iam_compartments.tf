@@ -62,11 +62,11 @@ locals {
   #----- Provided compartment names
   #----------------------------------------------------------------------------------------------------------
   provided_enclosing_compartment_name = var.custom_enclosing_compartment_name != null ? trimspace(var.custom_enclosing_compartment_name) : "${var.service_label}-top-cmp"
-  provided_network_compartment_name   = var.custom_network_compartment_name != null   ? trimspace(var.custom_network_compartment_name)   : "${var.service_label}-network-cmp"
-  provided_security_compartment_name  = var.custom_security_compartment_name != null  ? trimspace(var.custom_security_compartment_name)  : "${var.service_label}-security-cmp"
-  provided_app_compartment_name       = var.custom_app_compartment_name != null       ? trimspace(var.custom_app_compartment_name)       : "${var.service_label}-app-cmp"
-  provided_database_compartment_name  = var.custom_database_compartment_name != null  ? trimspace(var.custom_database_compartment_name)  : "${var.service_label}-database-cmp"
-  provided_exainfra_compartment_name  = var.custom_exainfra_compartment_name != null  ? trimspace(var.custom_exainfra_compartment_name)  : "${var.service_label}-exainfra-cmp"
+  provided_network_compartment_name   = var.custom_network_compartment_name != null ? trimspace(var.custom_network_compartment_name) : "${var.service_label}-network-cmp"
+  provided_security_compartment_name  = var.custom_security_compartment_name != null ? trimspace(var.custom_security_compartment_name) : "${var.service_label}-security-cmp"
+  provided_app_compartment_name       = var.custom_app_compartment_name != null ? trimspace(var.custom_app_compartment_name) : "${var.service_label}-app-cmp"
+  provided_database_compartment_name  = var.custom_database_compartment_name != null ? trimspace(var.custom_database_compartment_name) : "${var.service_label}-database-cmp"
+  provided_exainfra_compartment_name  = var.custom_exainfra_compartment_name != null ? trimspace(var.custom_exainfra_compartment_name) : "${var.service_label}-exainfra-cmp"
 
   #----------------------------------------------------------------------
   #----- Auxiliary object for Terraform ternary operator satisfaction
@@ -74,6 +74,7 @@ locals {
   empty_compartments_configuration = {
     default_parent_id : null
     compartments : {}
+    enable_delete : local.enable_cmp_delete
   }
 
   #------------------------------------------------------------------------
@@ -81,6 +82,7 @@ locals {
   #------------------------------------------------------------------------  
   enclosing_compartment_configuration = local.deploy_enclosing_compartment ? {
     default_parent_id : coalesce(var.enclosing_compartment_parent_ocid, var.tenancy_ocid)
+    enable_delete : local.enable_cmp_delete
     compartments : {
       (local.enclosing_compartment_key) : {
         name : local.provided_enclosing_compartment_name,
@@ -154,6 +156,7 @@ locals {
   enclosed_compartments_configuration = {
     default_parent_id : local.enclosing_compartment_id
     compartments : local.all_enclosed_compartments
+    enable_delete : local.enable_cmp_delete
   }
 
   #---------------------------------------------------------------------------------------
