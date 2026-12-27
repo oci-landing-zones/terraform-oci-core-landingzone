@@ -16,7 +16,7 @@ locals {
   iam_events_rule_name     = "${var.service_label}-notify-on-iam-changes-rule"
   network_events_rule_name = "${var.service_label}-notify-on-network-changes-rule"
   # Whether compartments should be deleted upon resource destruction.
-  enable_cmp_delete = false
+  enable_cmp_delete = var.enable_cmp_delete
 
   # Delay in seconds for slowing down resource creation
   delay_in_secs = 70
